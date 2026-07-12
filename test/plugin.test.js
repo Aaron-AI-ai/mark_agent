@@ -9,6 +9,7 @@ const { execFile } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
 
 const AGENTS = ['market-researcher', 'strategy-planner', 'scenario-writer', 'blog-writer', 'threads-writer', 'youtube-producer'];
+const FINANCE_AGENTS = ['fundamental-analyst', 'technical-analyst', 'sentiment-analyst', 'bull-researcher', 'bear-researcher', 'risk-manager', 'portfolio-manager'];
 
 function frontmatter(file) {
   const src = fs.readFileSync(file, 'utf8');
@@ -37,6 +38,22 @@ test('all six marketing agents exist with valid frontmatter', () => {
     assert.ok(body.includes('/events'), `${name} is instructed to emit status events`);
     assert.ok(/campaigns\//.test(body), `${name} reads/writes the campaign workspace`);
   }
+});
+
+test('all seven finance agents exist with valid frontmatter', () => {
+  for (const name of FINANCE_AGENTS) {
+    const { fm, body } = frontmatter(path.join(ROOT, 'agents', `${name}.md`));
+    assert.strictEqual(fm.name, name);
+    assert.ok(fm.description, `${name} has description`);
+    assert.ok(body.includes('/events'), `${name} is instructed to emit status events`);
+    assert.ok(/analyses\//.test(body), `${name} reads/writes the analysis workspace`);
+  }
+});
+
+test('invest orchestrator command exists', () => {
+  const { fm, body } = frontmatter(path.join(ROOT, 'commands', 'invest.md'));
+  assert.ok(fm.description);
+  for (const name of FINANCE_AGENTS) assert.ok(body.includes(name), `command references ${name}`);
 });
 
 test('campaign orchestrator command exists', () => {

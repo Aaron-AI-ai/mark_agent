@@ -76,3 +76,10 @@
 **Context**: Delivery/test setup.
 
 ---
+## User Request (/goal) — Finance Investment Analysis Module
+**Timestamp**: 2026-07-13T (session)
+**User Input**: "이번에는 여러 에이전트 역할로 금융 투자 분석하는 기능도 추가해줘 역할과 관련된 내용은 웹에서 논문 검색해서 참고하여 만들고 web구성도 금융 투자 회사에 맞게 별도로 새로 생성해줘"
+**AI Response**: Papers researched (TradingAgents arXiv:2412.20138, FinCon arXiv:2407.06567) and used to design 7 finance agents (fundamental/technical/sentiment analysts, bull/bear researchers, risk-manager, portfolio-manager) + /marketing-office:invest command. New trading-floor UI at /finance (separate finance-firm-themed page). TDD: 3 new tests added first; 18/18 pass. Docker image rebuilt, container restarted, /finance verified live (event ingest + state + reset). Plugin reinstalled to pick up new agents. Requirements addendum FR-6~8 recorded.
+**Context**: Second feature cycle — inception addendum + construction + build/test, gates self-approved per standing directive.
+
+---

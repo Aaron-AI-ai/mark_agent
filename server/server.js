@@ -8,6 +8,7 @@ const MAX_BODY = 64 * 1024;
 const MAX_EVENTS = 200;
 const MAX_MESSAGES = 50;
 const UI = path.join(__dirname, 'public', 'index.html');
+const FINANCE_UI = path.join(__dirname, 'public', 'finance.html');
 
 function createApp({ webhookUrl } = {}) {
   const state = { agents: {}, events: [], messages: [], campaign: null };
@@ -87,6 +88,10 @@ function createApp({ webhookUrl } = {}) {
 
     if (req.method === 'GET' && (url === '/' || url === '/index.html')) {
       return res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(fs.readFileSync(UI));
+    }
+
+    if (req.method === 'GET' && url === '/finance') {
+      return res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(fs.readFileSync(FINANCE_UI));
     }
 
     res.writeHead(404).end('not found');

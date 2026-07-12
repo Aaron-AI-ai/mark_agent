@@ -42,3 +42,25 @@ Pixel-art office in the style of the reference: header ticker panel (campaign st
 1. `npm test` green (server API, SSE, webhook forward, plugin structure validation, emit-event.sh integration).
 2. Server boots, serves UI, accepts events, streams them over SSE (verified end-to-end with curl).
 3. Plugin is valid Claude Code plugin structure (plugin.json + 6 agents + 1 command + hooks config).
+
+---
+
+# Addendum (2026-07-13) — 금융 투자 분석 모듈
+
+## FR-6: 투자 분석 에이전트 (논문 기반 역할 설계)
+역할 근거: TradingAgents (arXiv:2412.20138 — analyst/bull·bear debate/risk/manager 구조), FinCon (arXiv:2407.06567 — manager-analyst 계층, risk self-critique).
+
+| Agent | 역할 | 근거 |
+|---|---|---|
+| fundamental-analyst | 재무·밸류에이션 분석 | TradingAgents Fundamental Analyst |
+| technical-analyst | 가격·지표 추세 분석 | TradingAgents Technical Analyst |
+| sentiment-analyst | 뉴스·소셜 심리 분석 | TradingAgents Sentiment Analyst |
+| bull-researcher / bear-researcher | 변증법적 강세/약세 토론 | TradingAgents Bull/Bear debate |
+| risk-manager | 논거 자기비판 검증 + 리스크 통제안 | TradingAgents Risk team + FinCon self-critique |
+| portfolio-manager | 최종 판단(매수/보유/관망/매도) | TradingAgents Trader/Fund Manager + FinCon manager 계층 |
+
+## FR-7: 파이프라인 `/marketing-office:invest <종목>`
+애널리스트 3인 병렬 → Bull/Bear 병렬 토론 → 리스크 → 최종 판단. 산출물: `analyses/<slug>/01~07-*.md`. 모든 산출물에 투자 권유 아님 고지 포함.
+
+## FR-8: 트레이딩 플로어 Web UI
+`GET /finance` — 금융 투자 회사 컨셉 별도 페이지: 지수 패널(데모 연출), 리서치/투자전략/리스크·운용 3팀, 전광판, 실시간 말풍선·메신저(SSE 공유).

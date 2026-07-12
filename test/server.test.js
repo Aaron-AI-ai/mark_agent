@@ -115,6 +115,14 @@ test('serves the web UI and resets state', async () => {
   });
 });
 
+test('serves the finance trading-floor UI at /finance', async () => {
+  await withServer({}, async (base) => {
+    const html = await (await fetch(base + '/finance')).text();
+    assert.ok(html.includes('AGENT TRADING FLOOR'), 'finance UI title present');
+    assert.ok(html.includes('/api/events'), 'finance UI subscribes to SSE');
+  });
+});
+
 test('unknown routes get 404', async () => {
   await withServer({}, async (base) => {
     assert.strictEqual((await fetch(base + '/nope')).status, 404);
