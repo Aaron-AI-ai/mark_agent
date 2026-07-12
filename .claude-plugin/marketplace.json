@@ -1,0 +1,11 @@
+{
+  "name": "marketing-office-marketplace",
+  "owner": { "name": "koscom" },
+  "plugins": [
+    {
+      "name": "marketing-office",
+      "source": "./",
+      "description": "Multi-agent marketing solution with live pixel-office monitoring"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "marketing-office",
+  "description": "Multi-agent marketing solution: market research, strategy, scenarios, and blog/threads/youtube content production with live pixel-office monitoring.",
+  "version": "0.1.0",
+  "author": { "name": "koscom" },
+  "hooks": "./hooks/hooks.json"
+}

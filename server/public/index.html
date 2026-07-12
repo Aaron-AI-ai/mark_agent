@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Agent Office</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #120e1d; color: #f2eefb; font-family: 'Galmuri11', 'NeoDunggeunmo', 'DungGeunMo', monospace; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .px { font-family: 'Press Start 2P', monospace; }
+  header { background: #1b1430; border-bottom: 5px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+  .hd-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px 10px; flex-wrap: wrap; }
+  .hd-title { font-size: 16px; color: #ffd23e; text-shadow: 3px 3px 0 #000; letter-spacing: 1px; }
+  .hd-sub { font-size: 15px; color: #8f86ad; }
+  .live { display: flex; align-items: center; gap: 8px; background: #0d0a17; border: 3px solid #000; padding: 6px 12px; }
+  .live-dot { width: 10px; height: 10px; background: #4ade80; animation: blinkDot 1.4s steps(1) infinite; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 22px 14px; }
+  .tile { display: flex; flex-direction: column; gap: 4px; background: #0d0a17; border: 3px solid #000; box-shadow: 3px 3px 0 rgba(0,0,0,0.5); padding: 8px 14px; min-width: 150px; }
+  .tile .k { font-size: 13px; color: #8f86ad; letter-spacing: 1px; }
+  .tile .v { font-size: 15px; color: #f2eefb; }
+  .ticker-wrap { overflow: hidden; background: #0a0813; border-top: 3px solid #000; padding: 7px 0; }
+  .ticker { display: flex; gap: 36px; width: max-content; animation: marquee 32s linear infinite; }
+  .ticker div { display: flex; gap: 8px; font-size: 15px; white-space: nowrap; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); }
+  section.team { position: relative; border: 5px solid #0b0816; padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 18px;
+    background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px; }
+  .sign { text-align: center; }
+  .sign span { display: inline-block; transform: rotate(-1.5deg); font-size: 28px; color: #fff; letter-spacing: 3px;
+    text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 5px 5px 0 rgba(0,0,0,0.4); }
+  .desks { position: relative; padding: 18px 0 6px; }
+  .table { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); width: 72%; height: 86px; background: #6b4a2f; border: 4px solid #3d2a1a; border-radius: 50%; }
+  .paper { position: absolute; width: 34px; height: 24px; background: #f5f2e8; border: 2px solid #999; }
+  .crew { position: relative; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 168px; }
+  .bubble { position: relative; background: #101018; border: 2px solid #33324a; box-shadow: 4px 4px 0 rgba(0,0,0,0.5); padding: 8px 12px; font-size: 14px; color: #fff; max-width: 200px; text-align: center; transform: rotate(-1deg); min-height: 34px; }
+  .bubble::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: #101018; border-right: 2px solid #33324a; border-bottom: 2px solid #33324a; transform: translateX(-50%) rotate(45deg); }
+  .bubble.active { border-color: #ffd23e; }
+  .char { position: relative; width: 72px; height: 102px; animation: bob 2.2s ease-in-out infinite; }
+  .char div { position: absolute; }
+  .nm { font-size: 12px; color: #fff; text-shadow: 2px 2px 0 #000; letter-spacing: 1px; }
+  .role { background: #0d0a14; font-size: 13px; padding: 3px 10px; }
+  .share { background: rgba(0,0,0,0.4); border: 3px solid #000; padding: 8px 12px; font-size: 14px; color: #c9c2e0; display: flex; gap: 8px; align-items: center; }
+  .share b { color: #ffd23e; font-weight: normal; white-space: nowrap; }
+  footer { background: #0d0a17; border-top: 5px solid #000; padding: 14px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+  footer .cap { font-size: 12px; color: #8f86ad; letter-spacing: 1px; }
+  .msg { display: flex; gap: 10px; font-size: 14px; background: #151129; border: 2px solid #262040; padding: 7px 12px; }
+  .msg .who { white-space: nowrap; }
+  .msg .txt { color: #e8e3f5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
+      <div class="px hd-title">MARKETING AGENT OFFICE</div>
+      <div class="hd-sub">멀티 에이전트 마케팅 오피스</div>
+    </div>
+    <div class="live"><div class="live-dot" id="liveDot"></div><div id="liveLabel" style="font-size:14px; letter-spacing:1px; color:#4ade80;">CONNECTING</div></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="k">CAMPAIGN</div><div class="v" id="tCampaign">—</div></div>
+    <div class="tile"><div class="k">EVENTS</div><div class="v px" id="tEvents">0</div></div>
+    <div class="tile"><div class="k">ACTIVE AGENTS</div><div class="v px" id="tActive">0</div></div>
+    <div class="tile" style="min-width:260px;"><div class="k">LAST EVENT</div><div class="v" id="tLast">—</div></div>
+  </div>
+  <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+</header>
+
+<main id="office"></main>
+
+<footer>
+  <div class="px cap">AGENT MESSENGER</div>
+  <div id="feed"></div>
+</footer>
+
+<script>
+const TEAMS = [
+  { name: '인사이트 팀', sign: '◀ 인사이트 팀 ▶', bg: '#2e3560', agents: [
+    { id: 'market-researcher', name: 'SCOUT', role: '시장 분석가', color: '#5ba7d9', female: false, hair: '#22344a', skin: '#e8b98a', top: '#5ba7d9' },
+  ]},
+  { name: '전략 팀', sign: '◀ 전략 팀 ▶', bg: '#4a2a44', agents: [
+    { id: 'strategy-planner', name: 'PLAN', role: '전략 기획자', color: '#e8c93a', female: true, hair: '#e0a63a', skin: '#f7d3ab', top: '#e8c93a' },
+    { id: 'scenario-writer', name: 'STORY', role: '시나리오 작가', color: '#8a6fd9', female: false, hair: '#6a4fc9', skin: '#edc094', top: '#8a6fd9' },
+  ]},
+  { name: '콘텐츠 팀', sign: '◀ 콘텐츠 팀 ▶', bg: '#24503c', agents: [
+    { id: 'blog-writer', name: 'INK', role: '블로그 작가', color: '#e8913a', female: false, hair: '#6b4226', skin: '#f2c79a', top: '#e8913a' },
+    { id: 'threads-writer', name: 'VIBE', role: '스레드 크리에이터', color: '#f06292', female: true, hair: '#5a3a4a', skin: '#f7d3ab', top: '#f06292' },
+    { id: 'youtube-producer', name: 'REEL', role: '영상 프로듀서', color: '#ff5d5d', female: false, hair: '#333', skin: '#e8b98a', top: '#ff5d5d' },
+  ]},
+];
+const IDLE = '대기 중..';
+
+function charHTML(a) {
+  const side = a.female ? `<div style="top:12px;left:8px;width:12px;height:38px;background:${a.hair};border:2px solid #000;"></div>
+    <div style="top:12px;right:8px;width:12px;height:38px;background:${a.hair};border:2px solid #000;"></div>` : '';
+  const cheeks = a.female ? `<div style="top:35px;left:21px;width:5px;height:3px;background:#f79bb1;"></div>
+    <div style="top:35px;right:21px;width:5px;height:3px;background:#f79bb1;"></div>` : '';
+  return `${side}
+    <div style="top:10px;left:18px;width:36px;height:32px;background:${a.skin};border:2px solid #000;"></div>
+    <div style="top:4px;left:14px;width:44px;height:12px;background:${a.hair};border:2px solid #000;"></div>
+    <div style="top:16px;left:17px;width:10px;height:7px;background:${a.hair};"></div>
+    <div style="top:16px;right:17px;width:10px;height:7px;background:${a.hair};"></div>
+    <div style="top:24px;left:21px;width:11px;height:9px;border:2px solid #1c1c2e;background:rgba(255,255,255,0.25);"></div>
+    <div style="top:24px;right:21px;width:11px;height:9px;border:2px solid #1c1c2e;background:rgba(255,255,255,0.25);"></div>
+    <div style="top:27px;left:33px;width:6px;height:2px;background:#1c1c2e;"></div>
+    <div style="top:27px;left:26px;width:4px;height:4px;background:#141414;"></div>
+    <div style="top:27px;right:26px;width:4px;height:4px;background:#141414;"></div>
+    ${cheeks}
+    <div style="top:37px;left:33px;width:6px;height:3px;background:#b3573f;"></div>
+    <div style="top:44px;left:16px;width:40px;height:26px;background:${a.top};border:2px solid #000;"></div>
+    <div style="top:46px;left:32px;width:8px;height:9px;background:#fff;border:2px solid #000;"></div>
+    <div style="top:46px;left:7px;width:8px;height:19px;background:${a.top};border:2px solid #000;"></div>
+    <div style="top:46px;right:7px;width:8px;height:19px;background:${a.top};border:2px solid #000;"></div>
+    <div style="top:66px;left:9px;width:6px;height:5px;background:${a.skin};"></div>
+    <div style="top:66px;right:9px;width:6px;height:5px;background:${a.skin};"></div>
+    <div style="top:72px;left:18px;width:36px;height:17px;background:#3f6bb5;border:2px solid #000;"></div>
+    <div style="top:77px;left:34px;width:4px;height:12px;background:#2b4a80;"></div>
+    <div style="top:89px;left:16px;width:16px;height:8px;background:#2a2a3a;border:2px solid #000;"></div>
+    <div style="top:89px;right:16px;width:16px;height:8px;background:#2a2a3a;border:2px solid #000;"></div>`;
+}
+
+function render() {
+  document.getElementById('office').innerHTML = TEAMS.map((t) => `
+    <section class="team" style="background-color:${t.bg};">
+      <div class="sign"><span>${t.sign}</span></div>
+      <div class="desks">
+        <div class="table"></div>
+        <div class="paper" style="left:38%; bottom:86px; transform:rotate(-6deg);"></div>
+        <div class="paper" style="left:56%; bottom:90px; transform:rotate(5deg);"></div>
+        <div class="crew">
+          ${t.agents.map((a, i) => `
+          <div class="slot">
+            <div class="bubble" id="st-${a.id}">${IDLE}</div>
+            <div class="char" style="animation-delay:${(i * 0.4).toFixed(1)}s">${charHTML(a)}</div>
+            <div class="px nm">${a.name}</div>
+            <div class="role" style="border:2px solid ${a.color}; color:${a.color};">${a.role}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="share"><b>▸ 정보 공유</b><span id="share-${t.name}">아직 공유된 소식이 없습니다</span></div>
+    </section>`).join('');
+}
+
+const agentTeam = {}; const agentColor = {}; const agentName = {};
+for (const t of TEAMS) for (const a of t.agents) { agentTeam[a.id] = t.name; agentColor[a.id] = a.color; agentName[a.id] = a.name; }
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const label = (id) => agentName[id] || esc(id).toUpperCase();
+
+let eventCount = 0;
+function applyState(s) {
+  eventCount = (s.events || []).length;
+  for (const [id, a] of Object.entries(s.agents || {})) setStatus(id, a.status);
+  document.getElementById('tCampaign').textContent = s.campaign || '—';
+  document.getElementById('feed').innerHTML = (s.messages || []).slice(-6).reverse().map(msgHTML).join('');
+  const last = (s.events || [])[eventCount - 1];
+  if (last) document.getElementById('tLast').textContent = `${label(last.agent)}: ${last.message || last.type}`;
+  refreshTiles(s.agents || {});
+  refreshTicker(s.events || []);
+}
+function setStatus(id, status) {
+  const el = document.getElementById(`st-${id}`);
+  if (!el) return;
+  el.textContent = status || IDLE;
+  el.classList.toggle('active', !!status && status !== IDLE);
+}
+function msgHTML(m) {
+  return `<div class="msg"><span class="who" style="color:${agentColor[m.from] || '#c9c2e0'}">[${label(m.from)} → ${label(m.to)}]</span><span class="txt">${esc(m.text)}</span></div>`;
+}
+function refreshTiles(agents) {
+  document.getElementById('tEvents').textContent = eventCount;
+  const active = Object.values(agents).filter((a) => a.status && !/완료|대기/.test(a.status)).length;
+  document.getElementById('tActive').textContent = active;
+}
+function refreshTicker(events) {
+  const items = events.slice(-10).map((e) =>
+    `<div><span style="color:${agentColor[e.agent] || '#c9c2e0'}">${label(e.agent)}</span><span style="color:#8f86ad">${esc(e.message || e.type)}</span></div>`);
+  const half = items.join('') || '<div><span style="color:#8f86ad">이벤트 대기 중..</span></div>';
+  document.getElementById('ticker').innerHTML = half + half; // duplicated for seamless marquee loop
+}
+
+function onEvent(payload) {
+  if (payload.type === 'reset') { render(); eventCount = 0; refreshTiles({}); return fetchState(); }
+  if (payload.type === 'snapshot') return applyState(payload);
+  const ev = payload.event;
+  eventCount++;
+  if (ev.campaign) document.getElementById('tCampaign').textContent = ev.campaign;
+  setStatus(ev.agent, (payload.agents[ev.agent] || {}).status);
+  document.getElementById('tLast').textContent = `${label(ev.agent)}: ${ev.message || ev.type}`;
+  const team = agentTeam[ev.agent];
+  if (team && ev.message) document.getElementById(`share-${team}`).textContent = `${label(ev.agent)} — ${ev.message}`;
+  if (ev.type === 'message' && ev.to) {
+    const feed = document.getElementById('feed');
+    feed.insertAdjacentHTML('afterbegin', msgHTML({ from: ev.agent, to: ev.to, text: ev.message }));
+    while (feed.children.length > 6) feed.lastChild.remove();
+  }
+  refreshTiles(payload.agents);
+}
+
+async function fetchState() {
+  try { applyState(await (await fetch('/api/state')).json()); } catch {}
+}
+function setLive(ok) {
+  document.getElementById('liveLabel').textContent = ok ? 'LIVE' : 'OFFLINE';
+  document.getElementById('liveLabel').style.color = ok ? '#4ade80' : '#ff5d5d';
+  document.getElementById('liveDot').style.background = ok ? '#4ade80' : '#ff5d5d';
+}
+function connect() {
+  const es = new EventSource('/api/events');
+  es.onopen = () => setLive(true);
+  es.onmessage = (e) => onEvent(JSON.parse(e.data));
+  es.onerror = () => { setLive(false); es.close(); setTimeout(connect, 2000); };
+}
+render();
+fetchState();
+connect();
+</script>
+</body>
+</html>
