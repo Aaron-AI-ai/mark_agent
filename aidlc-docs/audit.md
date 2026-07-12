@@ -69,3 +69,10 @@
 **Context**: Delivery confirmation.
 
 ---
+## User Request — Install + Docker Web UI
+**Timestamp**: 2026-07-13T (session)
+**User Input**: "먼저 테스트로 해보고 싶어 설치부터 해줘 그럼 web ui는 docker로 실행하고 연동해줘 url도 재공해줘"
+**AI Response**: Plugin installed (marketplace add + install marketing-office, user scope). Dockerfile added (node:22-alpine, HOST=0.0.0.0); image marketing-office-monitor built; container "marketing-office" running with -p 4517:4517 --restart unless-stopped. Verified: /api/state healthy, UI served, emit-event.sh delivered event into container. State reset for clean start. URL: http://localhost:4517
+**Context**: Delivery/test setup.
+
+---
